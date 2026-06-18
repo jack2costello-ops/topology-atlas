@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Topology Atlas: cross-domain mechanism transfer for auditable analogical exploration." />
+  <title>Topology Atlas</title>
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to app</a>
+  <div class="shell">
+    <header class="hero">
+      <section>
+        <p class="eyebrow">Cross-domain mechanism transfer</p>
+        <h1>Topology Atlas</h1>
+        <p class="lede">Find auditable analogies by matching roles, constraints, feedback loops, interventions, failure modes, and cheap tests — not shared buzzwords.</p>
+        <div class="pills" aria-label="Product principles">
+          <span>motif-first</span><span>mapping tables</span><span>break conditions</span><span>cheap tests</span><span>static deploy</span>
+        </div>
+      </section>
+      <section class="panel control-panel" aria-label="Controls">
+        <div class="two">
+          <label>Source domain
+            <input id="sourceDomain" value="immune checkpoint therapy" autocomplete="off" />
+          </label>
+          <label>Target domain
+            <input id="targetDomain" value="organizational decision gates" autocomplete="off" />
+          </label>
+        </div>
+        <div class="two">
+          <label>Motif
+            <select id="motifSelect"></select>
+          </label>
+          <label>Strictness
+            <select id="strictness">
+              <option value="0.72">Exploratory</option>
+              <option value="1" selected>Balanced</option>
+              <option value="1.28">Strict</option>
+            </select>
+          </label>
+        </div>
+        <div class="actions">
+          <button id="demoBtn" type="button">Load demo</button>
+          <button id="runBtn" type="button">Generate leads</button>
+          <button id="fetchBtn" class="secondary" type="button">Fetch OpenAlex notes</button>
+          <button id="exportBtn" class="ghost" type="button">Export JSON</button>
+        </div>
+        <p id="status" class="status" role="status">Ready. Load the demo, paste notes, or fetch public scholarly snippets.</p>
+      </section>
+    </header>
+
+    <main id="main">
+      <section class="panel notes-panel" aria-labelledby="notesTitle">
+        <div class="section-head">
+          <div>
+            <h2 id="notesTitle">Domain notes</h2>
+            <p>The engine extracts structural roles from these notes. Better notes produce better analogies.</p>
+          </div>
+        </div>
+        <div class="two">
+          <label>Source notes: mechanism that works somewhere
+            <textarea id="sourceNotes" placeholder="Actors, gates, incentives, feedback loops, interventions, observables, failure modes..."></textarea>
+          </label>
+          <label>Target notes: unsolved structure elsewhere
+            <textarea id="targetNotes" placeholder="Actors, constraints, bottlenecks, feedback loops, signals, failure modes..."></textarea>
+          </label>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="Views">
+        <button class="tab active" data-view="leadsView" type="button">Leads</button>
+        <button class="tab" data-view="mapView" type="button">Topology map</button>
+        <button class="tab" data-view="motifsView" type="button">Motifs</button>
+        <button class="tab" data-view="auditView" type="button">Audit</button>
+        <button class="tab" data-view="portfolioView" type="button">Portfolio</button>
+      </nav>
+
+      <section id="leadsView" class="view active" aria-labelledby="leadsTitle">
+        <div class="metrics" id="metrics"></div>
+        <div class="section-head">
+          <div>
+            <h2 id="leadsTitle">Analogical exploration leads</h2>
+            <p>Each lead is valid only if its source-target mapping rows hold. Weak rows should downgrade the analogy.</p>
+          </div>
+        </div>
+        <div id="leads" class="cards"></div>
+      </section>
+
+      <section id="mapView" class="view" aria-labelledby="mapTitle">
+        <div class="grid-map">
+          <article class="panel inner">
+            <div class="section-head"><div><h2 id="mapTitle">Selected topology map</h2><p>A compact view of the motif skeleton and current role coverage.</p></div></div>
+            <div id="map" class="mapbox"></div>
+          </article>
+          <article class="panel inner">
+            <div class="section-head"><div><h2>Mapping table</h2><p>The core audit trail: source role, target role, evidence, and confidence.</p></div></div>
+            <div id="mapping"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="motifsView" class="view" aria-labelledby="motifsTitle">
+        <div class="section-head"><div><h2 id="motifsTitle">Motif library</h2><p>Motifs are reusable information topologies. Extend <code>src/motifs.mjs</code> to add more.</p></div></div>
+        <div id="motifs" class="cards"></div>
+      </section>
+
+      <section id="auditView" class="view" aria-labelledby="auditTitle">
+        <div class="grid-map">
+          <article class="panel inner">
+            <div class="section-head"><div><h2 id="auditTitle">Role extraction audit</h2><p>What cues caused the system to bind each role?</p></div></div>
+            <div id="audit" class="stack"></div>
+          </article>
+          <article class="panel inner">
+            <div class="section-head"><div><h2>Imported snippets</h2><p>OpenAlex snippets are evidence inputs, not claims of truth.</p></div></div>
+            <div id="snippets" class="stack"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="portfolioView" class="view" aria-labelledby="portfolioTitle">
+        <div class="section-head">
+          <div><h2 id="portfolioTitle">Portfolio</h2><p>Save promising analogies for human/domain-expert review.</p></div>
+          <button id="clearPortfolio" class="secondary" type="button">Clear portfolio</button>
+        </div>
+        <div id="portfolio" class="cards"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Truth boundary: Topology Atlas proposes analogical leads, not validated hypotheses. Treat every output as a candidate for expert review and cheap disconfirmation.</p>
+    </footer>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/app.mjs"></script>
+</body>
+</html>
